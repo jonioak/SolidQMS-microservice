@@ -50,7 +50,15 @@ class TaskProcessor:
             self.task_repo.update_status(task_id, error_update)
             return
 
-        ai_response = await self.ai_provider.generate_response(prompt_text=formatted_prompt)
+        try:
+            ai_response = await self.ai_provider.generate_response(prompt_text=formatted_prompt)
+        except Exception as e:
+            error_update = TaskUpdate(
+                status="failed",
+                error_message=f"Onverwachte fout bij AI-aanroep: {str(e)}"
+            )
+            self.task_repo.update_status(task_id, error_update)
+            return
 
         update_data = TaskUpdate(
             status=ai_response.status,

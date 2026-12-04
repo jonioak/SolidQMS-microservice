@@ -8,7 +8,7 @@ client = TestClient(app)
 
 # Task validatie
 
-def test_a01_create_task_empty_body_returns_422(client):
+def test_a07_create_task_empty_body_returns_422(client):
 
     # Act
     response = client.post("/tasks/create/", json={})
@@ -17,7 +17,7 @@ def test_a01_create_task_empty_body_returns_422(client):
     assert response.status_code == 422
     assert "detail" in response.json()
 
-def test_a02_create_task_missing_required_fields_returns_422(client):
+def test_a08_create_task_missing_required_fields_returns_422(client):
 
     # Arrange
     payload_zonder_task_type = {
@@ -40,7 +40,7 @@ def test_a02_create_task_missing_required_fields_returns_422(client):
 
 # Task Handshake
 
-def test_a03_create_task_correct_body_202(client):
+def test_a09_create_task_correct_body_201(client):
 
     from unittest.mock import patch, AsyncMock
 
@@ -72,7 +72,7 @@ def test_a03_create_task_correct_body_202(client):
 
 # Polling
 
-def test_a04_get_task_by_non_existant_id_404(client):
+def test_a10_get_task_by_non_existant_id_404(client):
 
     # Arrange
     nep_id = "123e4567-e89b-12d3-a456-426614174000"
@@ -84,7 +84,7 @@ def test_a04_get_task_by_non_existant_id_404(client):
     assert get_response.json()["detail"] == "Taak met ID " + nep_id + " bestaat niet."
 
 
-def test_a05_get_task_by_id_200(client, db_session):
+def test_a11_get_task_by_id_200(client, db_session):
 
     # Arrange
     test_id = uuid.uuid4()
@@ -112,7 +112,7 @@ def test_a05_get_task_by_id_200(client, db_session):
     assert data["status"] in ["pending", "processing", "completed", "failed"]
 
 
-def test_a06_multi_tenant_task_creation_and_retrieval(client, db_session):
+def test_a12_multi_tenant_task_creation_and_retrieval(client, db_session):
     from unittest.mock import patch, AsyncMock
     from app.services.worker import TaskProcessor
 

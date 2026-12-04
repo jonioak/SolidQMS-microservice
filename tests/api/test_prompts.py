@@ -1,7 +1,7 @@
 from app.models.prompt import PromptTemplate
 
 
-def test_a06_list_prompts_returns_empty_list(client):
+def test_a01_list_prompts_returns_empty_list(client):
 
     # Act
     response = client.get("/prompts/")
@@ -11,7 +11,7 @@ def test_a06_list_prompts_returns_empty_list(client):
     assert response.json() == []
 
 
-def test_a07_get_prompt_by_type_found(client, db_session):
+def test_a02_get_prompt_by_type_found(client, db_session):
 
     # Arrange
     nep_prompt = PromptTemplate(
@@ -35,7 +35,7 @@ def test_a07_get_prompt_by_type_found(client, db_session):
     assert data["is_active"] is True
 
 
-def test_a08_get_prompt_by_type_not_found(client):
+def test_a03_get_prompt_by_type_not_found(client):
 
     # Act
     response = client.get("/prompts/BESTAAT_NIET")
@@ -45,7 +45,7 @@ def test_a08_get_prompt_by_type_not_found(client):
     assert "detail" in response.json()
 
 
-def test_a09_create_prompt_returns_created_prompt(client):
+def test_a04_create_prompt_returns_created_prompt(client):
 
     # Arrange
     payload = {"prompt_text": "Analyseer de klacht van {klant_naam} over {product}."}
@@ -62,7 +62,7 @@ def test_a09_create_prompt_returns_created_prompt(client):
     assert set(data["input_variables"]) == {"klant_naam", "product"}
 
 
-def test_a10_update_prompt_found_returns_new_version(client, db_session):
+def test_a05_update_prompt_found_returns_new_version(client, db_session):
 
     # Arrange
     nep_prompt = PromptTemplate(
@@ -91,7 +91,7 @@ def test_a10_update_prompt_found_returns_new_version(client, db_session):
     assert "nieuw_veld" in data["input_variables"]
 
 
-def test_a11_update_prompt_not_found_returns_404(client):
+def test_a06_update_prompt_not_found_returns_404(client):
 
     # Arrange
     payload = {"prompt_text": "Irrelevante tekst"}

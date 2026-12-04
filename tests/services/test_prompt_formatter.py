@@ -2,7 +2,7 @@ import pytest
 from app.services.prompt_formatter import PromptFormatterService
 
 
-def test_u05_format_prompt_succes():
+def test_pf01_format_prompt_succes():
 
     # Arrange
     formatter = PromptFormatterService()
@@ -16,7 +16,7 @@ def test_u05_format_prompt_succes():
     assert resultaat == "Analyseer non-conformiteit Olielek in afdeling Productie."
 
 
-def test_u06_format_prompt_mist_variabele_gooit_fout():
+def test_pf02_format_prompt_mist_variabele_gooit_fout():
 
     # Arrange
     formatter = PromptFormatterService()
@@ -30,7 +30,7 @@ def test_u06_format_prompt_mist_variabele_gooit_fout():
     assert "klant" in str(fout.value)
 
 
-def test_u07_format_prompt_leeg_template():
+def test_pf03_format_prompt_leeg_template():
 
     # Arrange
     formatter = PromptFormatterService()
@@ -40,3 +40,17 @@ def test_u07_format_prompt_leeg_template():
 
     # Assert
     assert resultaat == ""
+
+
+def test_pf04_get_template_variables():
+
+    # Arrange
+    formatter = PromptFormatterService()
+    template = "Klant: {klant}. Probleem: {nc_naam}."
+
+    # Act
+    variabelen = formatter.get_template_variables(template)
+
+    # Assert
+    assert set(variabelen) == {"klant", "nc_naam"}
+    assert len(variabelen) == 2
